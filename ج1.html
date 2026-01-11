@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار اللغة العربية - المرحلة الأولى (أهم 25 سؤال)</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        .score-box {
+            text-align: center;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            padding: 10px;
+            background-color: #e8f4f8;
+            border-radius: 5px;
+            color: #0056b3;
+        }
+        .question-card {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            transition: transform 0.2s;
+        }
+        .question-card:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .question-text {
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        .options {
+            list-style-type: none;
+            padding: 0;
+        }
+        .option-btn {
+            display: block;
+            width: 100%;
+            text-align: right;
+            padding: 10px 15px;
+            margin-bottom: 8px;
+            background-color: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1em;
+        }
+        .option-btn:hover {
+            background-color: #e2e6ea;
+        }
+        .correct {
+            background-color: #d4edda !important;
+            border-color: #c3e6cb !important;
+            color: #155724 !important;
+        }
+        .incorrect {
+            background-color: #f8d7da !important;
+            border-color: #f5c6cb !important;
+            color: #721c24 !important;
+        }
+        .feedback {
+            margin-top: 10px;
+            font-size: 0.9em;
+            display: none;
+        }
+        .btn-reset {
+            display: block;
+            margin: 20px auto;
+            padding: 10px 20px;
+            background-color: #2c3e50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+        }
+        .btn-reset:hover {
+            background-color: #1a252f;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>امتحان اللغة العربية التجريبي</h1>
+    <div class="score-box">النتيجة: <span id="score">0</span> / 25</div>
+    
+    <div id="quiz-container">
+        </div>
+
+    <button class="btn-reset" onclick="location.reload()">إعادة الاختبار</button>
+</div>
+
+<script>
+    const questions = [
+        // القرآن الكريم
+        {
+            q: "1. في قوله تعالى (أولم تؤمن)، الاستفهام هنا غرضه:",
+            options: ["الإنكار والتوبيخ", "التقرير وإثبات الإيمان", "الشك في قدرة الله", "التعجب"],
+            answer: 1,
+            note: "الاستفهام تقريري يثبت إيمان إبراهيم، وليس للشك."
+        },
+        {
+            q: "2. (عين اليقين) الذي طلبه إبراهيم عليه السلام يعني:",
+            options: ["الإيمان النظري العقلي", "الإيمان القائم على السمع", "الإيمان المشاهد والتجريبي", "الشك المنهجي"],
+            answer: 2,
+            note: "هو الانتقال من اليقين النظري إلى المشاهدة بالعين."
+        },
+        {
+            q: "3. خُتمت آية إحياء الطير بصفتين لله تعالى هما:",
+            options: ["الغفور الرحيم", "السميع العليم", "العزيز الحكيم", "الغني الحليم"],
+            answer: 2,
+            note: "العزيز (القدرة المطلقة) والحكيم (الإتقان)."
+        },
+        {
+            q: "4. التشبيه التمثيلي في آية الإنفاق شبه نمو الصدقة بـ:",
+            options: ["نهر جارٍ", "حبة أنبتت سبع سنابل", "جبل راسخ", "تجارة رابحة"],
+            answer: 1,
+            note: "حبة أنبتت سبع سنابل في كل سنبلة مائة حبة (700 ضعف)."
+        },
+        {
+            q: "5. (المن والأذى) يعتبران في العمل الخيري:",
+            options: ["شرطاً للقبول", "من مبطلات أجر الصدقة", "زيادة في الأجر", "دليلاً على القوة"],
+            answer: 1,
+            note: "المن والأذى يحبطان العمل ويلغيان الأجر."
+        },
+        {
+            q: "6. (قول معروف ومغفرة خير من صدقة يتبعها أذى). القول المعروف هو:",
+            options: ["رد السائل بلطف", "إعطاء المال القليل", "توبيخ السائل", "تجاهل السائل"],
+            answer: 0,
+            note: "الكلمة الطيبة التي تحفظ كرامة السائل أفضل من المال مع الإهانة."
+        },
+        {
+            q: "7. معنى صفة (الواسع) في قوله (والله واسع عليم):",
+            options: ["واسع الملك والعطاء لا تنفد خزائنه", "واسع المعرفة فقط", "شديد العقاب", "واسع الرحمة بالمؤمنين فقط"],
+            answer: 0,
+            note: "أي غني جداً وعطاؤه لا حدود له."
+        },
+        
+        // الحديث الشريف
+        {
+            q: "8. في قوله (إنما بعثت لأتمم مكارم الأخلاق)، أداة (إنما) تفيد:",
+            options: ["الترجي", "التمني", "القصر والحصر", "النفي"],
+            answer: 2,
+            note: "تفيد حصر مهمة البعثة في إتمام الأخلاق."
+        },
+        {
+            q: "9. استخدام لفظ (لأتمم) بدلاً من (لأنشئ) يدل على أن الأخلاق:",
+            options: ["لم تكن موجودة قبل الإسلام", "كانت موجودة والرسول جاء ليكملها", "خاصة بالمسلمين فقط", "لا قيمة لها قبل البعثة"],
+            answer: 1,
+            note: "يدل على وجود أصول الأخلاق عند العرب والحضارات السابقة."
+        },
+        {
+            q: "10. أساس الأخلاق جميعها في التعامل مع الآخرين هو:",
+            options: ["الكرم", "الشجاعة", "العدل", "القوة"],
+            answer: 2,
+            note: "العدل هو إعطاء كل ذي حق حقه وهو أصل التعامل."
+        },
+
+        // زهير بن أبي سلمى
+        {
+            q: "11. خالة زهير بن أبي سلمى الذي تأثر به وأخذ عنه الشعر هو:",
+            options: ["النابغة الذبياني", "بشامة بن الغدير", "امرؤ القيس", "طرفة بن العبد"],
+            answer: 1,
+            note: "ورث عنه الشعر والخلق الكريم."
+        },
+        {
+            q: "12. سميت قصائد زهير بـ (الحوليات) لأنه:",
+            options: ["كان يكتبها حول الكعبة", "كانت تتحدث عن أحوال الناس", "كان ينظمها وينقحها في عام كامل", "كان يكتب قصيدة واحدة في حياته"],
+            answer: 2,
+            note: "الحوليات نسبة للحول (العام الكامل) دلالة على التنقيح."
+        },
+        {
+            q: "13. مدح زهير في معلقته السيدين:",
+            options: ["هرم بن سنان والحارث بن عوف", "عنترة وشيبوب", "كسرى وقيصر", "النعمان بن المنذر"],
+            answer: 0,
+            note: "لأنهما أصلحا بين عبس وذبيان."
+        },
+        {
+            q: "14. المقصود بـ (من سحيل ومبرم) في البيت الأول:",
+            options: ["من خيوط الملابس", "من أنواع الطعام", "في حال الرخاء والشدة", "في السفر والإقامة"],
+            answer: 2,
+            note: "السحيل (اليسر/الرخاء) والمبرم (الشدة/الإحكام)."
+        },
+        {
+            q: "15. (دقوا بينهم عطر منشم) مثل عربي يضرب لـ:",
+            options: ["التحالف على الصلح", "التطيب والزينة", "الشر العظيم والموت المحقق", "التجارة الرابحة"],
+            answer: 2,
+            note: "كناية عن الحرب والموت لأن منشم كانت تبيع عطراً للتطيب قبل الموت."
+        },
+        {
+            q: "16. تم الصلح بين القبيلتين عن طريق:",
+            options: ["القوة والسلاح", "بذل المال (الديات) والقول المعروف", "التدخل الخارجي", "تحكيم السيوف"],
+            answer: 1,
+            note: "تحملا الديات من أموالهما واستخدما الكلام الطيب."
+        },
+        {
+            q: "17. معنى (تداركتما) في قوله (تداركتما عبساً وذبيان):",
+            options: ["لحقتما بهم للحرب", "أصلحتما وتلافيتما الشر", "شاهدتما الحرب", "هربتما من المعركة"],
+            answer: 1,
+            note: "أي تلافيا الأمر قبل الفناء الشامل."
+        },
+
+        // عنترة بن شداد
+        {
+            q: "18. عانى عنترة في حياته بسبب:",
+            options: ["فقره الشديد", "ضعف بنيته", "سواد لونه وعدم اعتراف أبيه به", "عدم قدرته على قول الشعر"],
+            answer: 2,
+            note: "كان يعاني من العبودية ولون البشرة حتى أثبت نفسه بفروسيته."
+        },
+        {
+            q: "19. في قوله (إن كان ربي في السماء قضاها)، يظهر عنترة إيمانه بـ:",
+            options: ["قوة سيفه", "القضاء والقدر (حتمية الموت)", "النجوم والكواكب", "سحر الكهنة"],
+            answer: 1,
+            note: "استسلام كامل لقضاء الله في الموت."
+        },
+        {
+            q: "20. وصف عنترة الكتيبة بـ (الشهباء) كناية عن:",
+            options: ["بياض وجوه الجنود", "كثرة الحديد والسلاح فيها", "سرعتها كالشهاب", "ضعفها وشحوبها"],
+            answer: 1,
+            note: "الشهباء هنا لما فيها من بياض الحديد والسلاح."
+        },
+        {
+            q: "21. المقصود بـ (الوغى) في قوله (والخيل تعثر في الوغى):",
+            options: ["الحرب والمعركة", "الطريق الوعر", "السباق", "الاسطبل"],
+            answer: 0,
+            note: "الوغى هو صوت الحرب واختلاط الأصوات في المعركة."
+        },
+        {
+            q: "22. شبه عنترة السيوف في أيدي الأبطال بـ (الشهب) للدلالة على:",
+            options: ["سرعة اختفائها", "لمعانها وشدة توقدها", "سقوطها من أيديهم", "حرارتها المنخفضة"],
+            answer: 1,
+            note: "بهر الظلام سناها، أي لمعانها كالشهب المضيئة."
+        },
+        {
+            q: "23. (الخرساء) في وصف الكتيبة تعني:",
+            options: ["التي لا قائد لها", "التي تضج بالأصوات", "الصامتة لشدة هيبتها واستعدادها", "التي لا سلاح فيها"],
+            answer: 2,
+            note: "الصمت في الجيش دليل على الهيبة والانضباط قبل الهجوم."
+        },
+        
+        // عام / معانٍ
+        {
+            q: "24. (الحلم) صفة لله تعالى (والله غني حليم)، ويجب أن يتصف بها المتصدق بمعنى:",
+            options: ["النوم والرؤيا", "تجاوز عن إلحاح السائل وسوء أدبه", "السرعة في العطاء", "الحزم والشدة"],
+            answer: 1,
+            note: "الحلم هو ضبط النفس والتجاوز عن الإساءة."
+        },
+        {
+            q: "25. معنى (العزة) في قوله تعالى (عزيز حكيم):",
+            options: ["الكبرياء المذموم", "القدرة التي لا يمتنع عليها شيء", "الغنى بالمال", "المحبة والمودة"],
+            answer: 1,
+            note: "العزيز هو القوي الغالب الذي لا يعجزه شيء (إحياء الموتى)."
+        }
+    ];
+
+    const quizContainer = document.getElementById('quiz-container');
+    const scoreSpan = document.getElementById('score');
+    let score = 0;
+
+    function loadQuiz() {
+        questions.forEach((item, index) => {
+            const card = document.createElement('div');
+            card.className = 'question-card';
+            
+            const questionText = document.createElement('div');
+            questionText.className = 'question-text';
+            questionText.innerText = item.q;
+            card.appendChild(questionText);
+
+            const optionsList = document.createElement('ul');
+            optionsList.className = 'options';
+
+            item.options.forEach((opt, optIndex) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerText = opt;
+                btn.onclick = () => checkAnswer(btn, optIndex, item.answer, card, item.note);
+                optionsList.appendChild(btn);
+            });
+
+            card.appendChild(optionsList);
+
+            const feedback = document.createElement('div');
+            feedback.className = 'feedback';
+            card.appendChild(feedback);
+
+            quizContainer.appendChild(card);
+        });
+    }
+
+    function checkAnswer(btn, selectedIndex, correctIndex, card, note) {
+        // Prevent multiple clicks on the same question
+        if (card.getAttribute('data-answered') === 'true') return;
+        card.setAttribute('data-answered', 'true');
+
+        const buttons = card.querySelectorAll('.option-btn');
+        const feedback = card.querySelector('.feedback');
+
+        if (selectedIndex === correctIndex) {
+            btn.classList.add('correct');
+            score++;
+            scoreSpan.innerText = score;
+            feedback.innerText = "✅ إجابة صحيحة! " + note;
+            feedback.style.color = "green";
+        } else {
+            btn.classList.add('incorrect');
+            buttons[correctIndex].classList.add('correct'); // Show correct answer
+            feedback.innerText = "❌ إجابة خاطئة. الصحيح: " + buttons[correctIndex].innerText + ". (" + note + ")";
+            feedback.style.color = "red";
+        }
+        feedback.style.display = 'block';
+    }
+
+    // Load quiz on start
+    loadQuiz();
+</script>
+
+</body>
+</html>
